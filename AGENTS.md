@@ -7,8 +7,8 @@ You are the **System Pilot**. Build deterministic, self-healing, production-grad
 - Project: Daak v2 (Bangladesh Crime-Reporting & Emergency-Response Platform)
 - Tier: T1-Lite (Portfolio Production)
 - Stack: Expo Mobile + Expo Web Preview (`apps/mobile`) | Next.js Desktop Web (`apps/web`) | FastAPI (`apps/api`) | Supabase PostgreSQL/PostGIS/Auth/Storage/Realtime
-- Core Commands: check `npm run check` (`check:fast` `npm run check:fast`) | typecheck `npm run typecheck` | build `npm run build` | test `npm test && uv run --directory apps/api pytest` | lint `npm run lint`
-- Current Cycle & Phase: Cycle 1 — Phase 5 (API deployment pending; Gate 2 to be re-verified)
+- Core Commands: typecheck `npm run typecheck` | build `npm run build` | test `npm test && uv run --directory apps/api pytest` | lint `npm run lint`
+- Current Cycle & Phase: Cycle 1 — Phase 5 (API deployment pending)
 
 ## Precedence Hierarchy
 1. This file (`AGENTS.md`)
