@@ -7,6 +7,9 @@
     "typecheck": "npm --prefix apps/web run typecheck && npm --prefix apps/web exec -- tsc --noEmit --target ES2022 --module NodeNext --moduleResolution NodeNext --strict apps/mobile/src/citizenCore.ts",
     "build": "npm --prefix apps/web run build",
     "test": "node --test apps/web/tests/opsLogic.test.mts apps/mobile/tests/citizenCore.test.mts",
-    "lint": "python tools/verify_connections.py --quick && python tools/verify_schema_rls.py"
+    "lint": "python tools/verify_connections.py --quick && python tools/verify_schema_rls.py",
+    "test:api": "uv run --directory apps/api pytest",
+    "check:fast": "npm run lint && npm run typecheck",
+    "check": "npm run check:fast && npm test && npm run test:api && npm run build"
   }
 }

@@ -7,6 +7,8 @@
 .tmp/
 .worktrees/
 .taste-skill/
+*.har
+cookies.json
 
 # Node / JS / Next.js / Expo
 node_modules/

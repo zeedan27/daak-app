@@ -12,5 +12,34 @@
         ]
       }
     ]
+  },
+  "config-protection": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "edit_file|write_file|replace_file_content|multi_replace_file_content|write_to_file|Edit|MultiEdit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"node\" -e \"const fs=require('fs'),p=require('path');let d='';process.stdin.on('data',c=>d+=c);process.stdin.on('end',()=>{try{const j=JSON.parse(d||'{}'),a=(j.toolCall&&j.toolCall.args)||j.tool_input||{},f=a.Path||a.TargetFile||a.file_path||a.path||'';const b=p.basename(String(f)).toLowerCase(),g=new Set(['eslint.config.js','eslint.config.mjs','eslint.config.cjs','eslint.config.ts','.eslintrc','.eslintrc.json','.eslintrc.js','biome.json','biome.jsonc','.prettierrc','.prettierrc.json','prettier.config.js','prettier.config.mjs','tsconfig.json','ruff.toml','.ruff.toml']);let ex=false;if(f&&g.has(b)){try{fs.lstatSync(p.resolve(f));ex=true;}catch{}}if(ex){process.stdout.write(JSON.stringify({decision:'deny',reason:'BLOCKED: '+b+' is protected (Guard the Bar). Fix source code instead of weakening config, or ask the user first.'}));}}catch(e){process.stderr.write('[config-protection] '+e.message+'\\n');}});\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  },
+  "typecheck-at-stop": {
+    "enabled": true,
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npm run typecheck",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
   }
 }

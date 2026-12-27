@@ -260,3 +260,10 @@
 - **Local Checks:** PASS. `python tools/verify_connections.py --quick` 4/4 `PASS`; `python tools/verify_schema_rls.py` `PASS`; `AGENTS.md` 84 lines / 11097 bytes.
 - **Target Acceptance:** N/A (documents only).
 - `AGENTS.md` names `npm run check` and `check:fast`, which Slice 2 adds.
+
+---
+
+## S.C.O.P.E. Skill Update — Slice 2: Guardrails (2026-12-28)
+- Added `test:api`, `check:fast`, `check`; CI now runs `npm run check` with `contents: read` and actions pinned to commit SHAs; added `config-protection` and `typecheck-at-stop` hooks; ignored `*.har` and `cookies.json`; UI rule points at the built web tokens.
+- **Local Checks:** PASS. `npm run check` exit `0` (17 Node tests, 20 pytest with 1 deprecation warning, Next.js build). `config-protection` denied `apps/web/tsconfig.json` and allowed `page.tsx` and a new `eslint.config.js`. `typecheck-at-stop` command exit `0` after removing quotes (see `findings.md`).
+- **Target Acceptance:** NOT PERFORMED (CI workflow runs only once pushed; hooks not exercised inside Antigravity).

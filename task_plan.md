@@ -87,5 +87,5 @@
 ## S.C.O.P.E. Skill Update (2026-12-28) — Docs + Guardrails, no app code
 Branch `chore/scope-update`. Stop after each slice.
 - [x] **Slice 1:** `AGENTS.md` from the updated template, `task_plan.md`, `findings.md`, ADR-008, `progress.md`
-- [ ] **Slice 2:** `check` / `check:fast` scripts, CI hardening, agent hooks, `.gitignore`, UI rule
+- [x] **Slice 2:** `check` / `check:fast` scripts, CI hardening, agent hooks, `.gitignore`, UI rule
 - [ ] **Slice 3:** `DESIGN.md`, `.impeccable` design files and ADR-009 match the built web app
