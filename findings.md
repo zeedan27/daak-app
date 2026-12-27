@@ -23,11 +23,17 @@ Kept strictly read-only as a domain reference:
 - **Visual Direction:** Authorized override via `frontend-design` + `impeccable` (`concept-seed` reference `seed:4d73b1a176a6c703`) → **"Dhaka Civic Dispatch & Municipal Enamel"** documented in `DESIGN.md`.
 
 ## 4. Tooling & Skill Verification Inventory
-- **Installed Core / UI / Stack Skills (14 active total — within S.C.O.P.E. limit):**
-  - *Core (5):* `scope`, `verification-before-completion`, `systematic-debugging`, `test-driven-development`, `requesting-code-review`
-  - *UI (5):* `design-taste-frontend`, `frontend-design`, `impeccable`, `web-design-guidelines`, `vercel-react-best-practices`
-  - *Stack / Platform Packs (4):* `supabase`, `supabase-postgres-best-practices`, `workers-best-practices`, `wrangler`
-- **Installed MCP Servers:** `context7`, `supabase_mcp`, `cloudflare_cloudflare`.
+- **Checked 2026-12-28.**
+  - *Core (5):* `scope`, `verification-before-completion`, `systematic-debugging`, `test-driven-development`, `requesting-code-review` (Antigravity and `.agents` skill folders; Claude Code's own skill folder has only `scope` of these).
+  - *UI (5):* `design-taste-frontend`, `frontend-design`, `impeccable`, `web-design-guidelines`, `vercel-react-best-practices`.
+  - *Stack / Platform (4, Antigravity plugins):* `supabase`, `supabase-postgres-best-practices`, `workers-best-practices`, `wrangler`.
+- **MCP Servers:** `.agents/mcp_config.json` commits `context7` only; `supabase_mcp` and `cloudflare_cloudflare` were used from user-level config and were not re-checked.
+
+### Primary Visual-World Owner per Surface
+| Surface | Owner |
+|---|---|
+| `apps/web` (Police/Admin and Citizen web preview) | `design-taste-frontend` |
+| `apps/mobile` (Citizen app) | `impeccable` |
 
 ### Planned Skills & MCPs by Phase (Phases 2–5)
 | Phase | Planned Skills / References / MCPs |
@@ -85,3 +91,18 @@ Kept strictly read-only as a domain reference:
   - `tools/verify_connections.py` passed in live, `--ci`, and `--quick` modes (hygiene, YAML `trigger: glob` frontmatter, structured JSON log secret redaction, Bangla/Banglish DaakAI deterministic fallback, Git + `.github/workflows/ci.yml`).
 - **Phase 3 Advisor Note:** `get_advisors(security)` noted `postgis` and `pg_trgm` in `public` (`spatial_ref_sys` RLS / `extension_in_public`). Address in Phase 3's initial SQL migration (`extensions` schema or explicit `REVOKE` on `spatial_ref_sys`).
 - **Remote Git Origin & CI:** Connected `origin` to public GitHub repo `https://github.com/zeedan27/daak-app` (`main`), and GitHub Actions CI (`runs/45233041942`) passed all 3 jobs (`Secret Scan (gitleaks)`, `Hygiene, Schema & FastAPI Pytest`, `Typecheck, Unit Tests & Next.js Build`).
+
+## Backlog (Future Cycles)
+| ID | Type | Item | Priority / Revisit Trigger | Track |
+|---|---|---|---|---|
+| B-01 | Debt | `apps/mobile/App.tsx` is not typechecked; mobile has no lockfile or CI build | High: before an APK release | B |
+| B-02 | Debt | `lint` runs two custom Python checks, no real linter | Medium: next code cycle | A |
+| B-03 | Debt | Seven bare `catch {` blocks (web 3, mobile 4) to review for swallowed errors | High: before Gate 2 | B |
+| B-04 | Debt | `apps/web/src/app/page.tsx` (2668 lines) is due for splitting | Medium: next feature touching it | A |
+| B-05 | Debt | Convergence Audit never run against `PRODUCT.md` (uploads, email verification, Realtime unverified) | High: before Gate 2 | A |
+| B-06 | Debt | `architecture/schemas.md` lacks contract semantics (ownership, retries, timeouts) | Medium: before the next API change | A |
+| B-07 | Debt | Gate 2 proof missing: live negative-path failure, Co-Pilot check of the Android build, test-fired alerts, numeric rollback criteria | High: before Gate 2 | B |
+| B-08 | Debt | Privacy/terms pages and account + data deletion path to verify | High: before public users | A |
+| B-09 | Security | `DEMO_MODE=true` exposes 1-click admin login; decide before the API goes public | High: before API deployment | A |
+| B-10 | Debt | `.agents/hooks.json` is not read by Claude Code; Claude-side hooks are not set up | Low: if Claude Code does most of the work | C |
+

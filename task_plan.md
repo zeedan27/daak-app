@@ -61,7 +61,10 @@
 - [x] Bundle secret hygiene check + full verification suite (`impeccable detect`, `pytest`, `npm test`, `typecheck`, `build`, `lint`, `npm audit`) recorded in `progress.md`
 - [x] **Phase 4 Checkpoint — Stop and obtain user confirmation before Phase 5**
 
-## Phase 5: E — Execution (Deployment, CI/CD & Production Gate) — Gate 2 Ready
+## Phase 5: E — Execution (Deployment, CI/CD & Production Gate) — Gate 2 Reopened
+
+> The checks below passed under the previous `scope` skill. Gate 2 must be re-verified against the updated checklist (including the gaps in `findings.md` Backlog) before the API is deployed.
+
 - [x] Read Phase 5 skills (`scope/references/caching-and-scaling.md`, `scope/references/skills-and-safety.md`, `requesting-code-review`) and inspect current probes, headers, CI, and local CLIs
 - [x] **Slice 5.1 (Resilience, Caching Security & Security Headers):** Updated `architecture/caching.md` SOP; enforced `private` `Cache-Control` on authenticated `/api/v1/safety-score` & `/api/v1/heatmap` and graceful shutdown readiness (`503` draining) in `apps/api/app/main.py`; added HTTP security headers in `apps/web/next.config.mjs` (`ba5ad08`)
 - [x] **Deployment Manifests & Ignore Files (Deploy Rule):** Added `apps/api/Dockerfile` + `apps/api/.dockerignore` (Northflank Sandbox always-on primary), `render.yaml` (Render Free zero-card fallback with `--frozen --no-dev` and `--timeout-keep-alive 65`), `apps/web/vercel.json`, and `apps/web/.vercelignore` (`4c5f17e` + Northflank update)
@@ -73,3 +76,16 @@
 - [ ] **Live Cloud Deployment (`Vercel Hobby` + `Northflank Sandbox` / `Render`):**
   - [x] Deployed `apps/web` to **Vercel Hobby** (`daak-v2`, `prj_Q5X9oDmAXLHqSR0SM6vOFCVLIwmW`, live URL `https://daak-v2.vercel.app`) linked to `zeedan27/daak-app` (`main`), set `NEXT_PUBLIC_SUPABASE_URL`, and verified HTTP `200` + all 6 security headers
   - [ ] Connect `apps/api` to **Northflank Sandbox** (`apps/api/Dockerfile`, or Render Blueprint `render.yaml` fallback), wire `NEXT_PUBLIC_API_BASE_URL` + `API_CORS_ORIGINS`, and run live full-stack smoke test
+
+---
+
+## Post-Launch: Track C Visual & Feature Overhaul (2026-11-24) — Built
+- [x] Interactive Dhaka street map, predictive alerts, restored domain features (`3896ee5`)
+- [x] `design-taste-frontend` redesign of web and full-screen citizen surface (`8bd2e9b`)
+- [ ] Design documents synced to the built web app (S.C.O.P.E. update, Slice 3)
+
+## S.C.O.P.E. Skill Update (2026-12-28) — Docs + Guardrails, no app code
+Branch `chore/scope-update`. Stop after each slice.
+- [x] **Slice 1:** `AGENTS.md` from the updated template, `task_plan.md`, `findings.md`, ADR-008, `progress.md`
+- [ ] **Slice 2:** `check` / `check:fast` scripts, CI hardening, agent hooks, `.gitignore`, UI rule
+- [ ] **Slice 3:** `DESIGN.md`, `.impeccable` design files and ADR-009 match the built web app
